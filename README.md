@@ -41,6 +41,10 @@ The script prints the rankings, tiers, and sensitivity analysis to the console, 
 I built this as my final project for Stanford Code in Place 2026, coming in with no prior programming background. Beyond the Python fundamentals, the real lesson was in translation: turning a strategic question into measurable criteria, handling data that rarely arrives clean, and being honest about what a model can and can't see. The hardest and most valuable part wasn't writing the code, but what the code should measure and being able to defend those choices.
 
 
+## Robustness
+
+Moving each weight by 5 points (`analysis/weight_sensitivity.py`) leaves NVIDIA first in all 36 scenarios and Alphabet second in 35. The one change is Apple moving to second under the growth-defence profile when return on equity is raised by 5 points. One-page memo: [analysis/ma_target_memo.md](analysis/ma_target_memo.md).
+
 ## Limits
 
 - **Data:** Yahoo Finance fields, not audited filings. Companies with a missing metric are excluded and listed, not filled with the median.
