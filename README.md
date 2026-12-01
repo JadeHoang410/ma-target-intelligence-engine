@@ -17,7 +17,7 @@ A six-step pipeline, fully reproducible end to end:
 5. **Stress-test** — re-scores every company under three different acquirer profiles (growth-defense, value-disciplined, balance-sheet-cautious) to separate thesis-robust targets from thesis-dependent ones.
 6. **Deliver** — exports a multi-sheet Excel report and a growth-versus-valuation strategic visual.
 
-The stress test shows, for each company, how its rank changes with the buyer. Read the console output for the actual ranking under each profile.
+The stress test shows how each company's rank changes with the buyer. In the run of 1 December 2026, NVIDIA ranked first under all three buyer profiles, and Alphabet ranked second under all three. Intel was excluded for missing data, so nine companies were ranked.
 
 ## Tools used
 
