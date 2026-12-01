@@ -17,7 +17,7 @@ A six-step pipeline, fully reproducible end to end:
 5. **Stress-test** — re-scores every company under three different acquirer profiles (growth-defense, value-disciplined, balance-sheet-cautious) to separate thesis-robust targets from thesis-dependent ones.
 6. **Deliver** — exports a multi-sheet Excel report and a growth-versus-valuation strategic visual.
 
-The central insight the engine surfaces: the most attractive acquisition target depends on who is buying and why — with the top candidate holding its rank across every profile, making it a conviction call rather than an artefact of the assumptions.
+The stress test shows, for each company, how its rank changes with the buyer. Read the console output for the actual ranking under each profile.
 
 ## Tools used
 
@@ -39,6 +39,15 @@ The script prints the rankings, tiers, and sensitivity analysis to the console, 
 ## What I learned
 
 I built this as my final project for Stanford Code in Place 2026, coming in with no prior programming background. Beyond the Python fundamentals, the real lesson was in translation: turning a strategic question into measurable criteria, handling data that rarely arrives clean, and being honest about what a model can and can't see. The hardest and most valuable part wasn't writing the code, but what the code should measure and being able to defend those choices.
+
+
+## Limits
+
+- **Data:** Yahoo Finance fields, not audited filings. Companies with a missing metric are excluded and listed, not filled with the median.
+- **Universe:** ten large-cap technology companies. Not a take-private or add-on universe yet.
+- **Weights and tiers:** the scenario weights and the 60 and 40 cut-offs are judgement, not calibrated.
+- **Not yet used:** free cash flow is fetched but not scored. The screen has no purchase price, so it can't say whether a target is cheap to buy.
+- **Next:** SEC filings as the source, a wider universe, cash conversion in the score, and a price from the precedent-transactions premium.
 
 ---
 

@@ -40,7 +40,12 @@ numeric_cols = ["PE_Ratio", "Profit_Margin", "Revenue_Growth",
                 "Debt_to_Equity", "Return_on_Equity"]
 for col in numeric_cols:
     df[col] = pd.to_numeric(df[col], errors="coerce")
-    df[col] = df[col].fillna(df[col].median())
+# A missing metric is not filled with the median: the company is excluded and listed,
+# so a gap cannot move its ranking.
+incomplete = df[df[numeric_cols].isna().any(axis=1)]
+if len(incomplete):
+    print("\nExcluded (insufficient data):", ", ".join(incomplete["Ticker"]))
+df = df.dropna(subset=numeric_cols).reset_index(drop=True)
 
 
 # --- Score each company as an acquisition target ---
