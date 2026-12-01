@@ -12,7 +12,7 @@ A six-step pipeline, fully reproducible end to end:
 
 1. **Ingest** — pulls live financial fundamentals for a universe of public companies via the Yahoo Finance API.
 2. **Clean** — coerces data types and handles missing values through median imputation, dealing with the messiness of real-world financial data.
-3. **Score** — normalises five metrics (revenue growth, profitability, return on equity, valuation, leverage) to a common scale, applies thesis-driven weights, and produces a 0–100 target score.
+3. **Score** — normalises six metrics (revenue growth, profitability, return on equity, valuation, leverage, and free cash flow yield, meaning free cash flow divided by market value) to a common scale, applies thesis-driven weights, and produces a 0–100 target score.
 4. **Tier** — buckets each company into Pursue / Monitor / Pass using a deliberately strict threshold, keeping the shortlist small and actionable.
 5. **Stress-test** — re-scores every company under three different acquirer profiles (growth-defense, value-disciplined, balance-sheet-cautious) to separate thesis-robust targets from thesis-dependent ones.
 6. **Deliver** — exports a multi-sheet Excel report and a growth-versus-valuation strategic visual.
@@ -46,8 +46,8 @@ I built this as my final project for Stanford Code in Place 2026, coming in with
 - **Data:** Yahoo Finance fields, not audited filings. Companies with a missing metric are excluded and listed, not filled with the median.
 - **Universe:** ten large-cap technology companies. Not a take-private or add-on universe yet.
 - **Weights and tiers:** the scenario weights and the 60 and 40 cut-offs are judgement, not calibrated.
-- **Not yet used:** free cash flow is fetched but not scored. The screen has no purchase price, so it can't say whether a target is cheap to buy.
-- **Next:** SEC filings as the source, a wider universe, cash conversion in the score, and a price from the precedent-transactions premium.
+- **Not yet used:** the screen has no purchase price, so it can't say whether a target is cheap to buy.
+- **Next:** SEC filings as the source, a wider universe, and a price from the precedent-transactions premium.
 
 ---
 

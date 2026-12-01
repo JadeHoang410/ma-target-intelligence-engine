@@ -36,8 +36,11 @@ targets = ["AAPL", "MSFT", "GOOGL", "META", "NVDA",
 
 df = build_dataset(targets)
 # --- Clean up missing values ---
+df["Free_Cash_Flow"] = pd.to_numeric(df["Free_Cash_Flow"], errors="coerce")
+df["Market_Cap"] = pd.to_numeric(df["Market_Cap"], errors="coerce")
+df["FCF_Yield"] = df["Free_Cash_Flow"] / df["Market_Cap"]
 numeric_cols = ["PE_Ratio", "Profit_Margin", "Revenue_Growth",
-                "Debt_to_Equity", "Return_on_Equity"]
+                "Debt_to_Equity", "Return_on_Equity", "FCF_Yield"]
 for col in numeric_cols:
     df[col] = pd.to_numeric(df[col], errors="coerce")
 # A missing metric is not filled with the median: the company is excluded and listed,
@@ -64,13 +67,15 @@ def score_targets(df, weights):
     df["s_growth"]    = normalize("Revenue_Growth")
     df["s_debt"]      = normalize("Debt_to_Equity", invert=True)
     df["s_roe"]       = normalize("Return_on_Equity")
+    df["s_cash"]      = normalize("FCF_Yield")
 
     df["Target_Score"] = (
         df["s_valuation"] * weights["valuation"] +
         df["s_profit"]    * weights["profit"] +
         df["s_growth"]    * weights["growth"] +
         df["s_debt"]      * weights["debt"] +
-        df["s_roe"]       * weights["roe"]
+        df["s_roe"]       * weights["roe"] +
+        df["s_cash"]     * weights["cash"]
     ) * 100
 
     return df.sort_values("Target_Score", ascending=False)
@@ -79,16 +84,16 @@ def score_targets(df, weights):
 # --- Three acquirer scenarios (weights must each sum to 1.0) ---
 scenarios = {
     "Growth-Defense": {   # our primary thesis: buying growth & quality
-        "valuation": 0.10, "profit": 0.25, "growth": 0.35,
-        "debt": 0.10, "roe": 0.20,
+        "valuation": 0.10, "profit": 0.20, "growth": 0.30,
+        "debt": 0.10, "roe": 0.20, "cash": 0.10,
     },
     "Value-Disciplined": {  # a cautious buyer hunting cheap, sound assets
-        "valuation": 0.35, "profit": 0.20, "growth": 0.10,
-        "debt": 0.20, "roe": 0.15,
+        "valuation": 0.30, "profit": 0.20, "growth": 0.10,
+        "debt": 0.15, "roe": 0.15, "cash": 0.10,
     },
     "Balance-Sheet-Cautious": {  # prizes financial safety above all
-        "valuation": 0.20, "profit": 0.20, "growth": 0.15,
-        "debt": 0.35, "roe": 0.10,
+        "valuation": 0.15, "profit": 0.20, "growth": 0.10,
+        "debt": 0.30, "roe": 0.10, "cash": 0.15,
     },
 }
 
